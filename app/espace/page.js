@@ -86,10 +86,9 @@ export default function Espace() {
                     <div className="t" style={{ fontWeight: 700, fontSize: 17 }}>{x.brand ? x.brand + ' — ' : ''}{x.title}</div>
                     {x.size && <div className="m" style={{ color: 'var(--muted)' }}>Taille {x.size}</div>}
                     <div className="kv" style={{ marginTop: 12 }}>
-                      <div><div className="k">Prix d'achat</div><div className="v">{eur(x.purchase_price)}</div></div>
-                      <div><div className="k">Revente visée</div><div className="v">{eur(x.target_price)}</div></div>
-                      <div><div className="k">Ta mise</div><div className="v">{eur(nb.mise)}</div></div>
-                      <div><div className="k">Ta part visée ({share} %)</div><div className="v pos">{eur(nb.investorPartTarget, true)}</div></div>
+                      <div><div className="k">Tu investis</div><div className="v">{eur(nb.mise)}</div></div>
+                      <div><div className="k">Ta marge visée</div><div className="v pos">{eur(nb.investorPartTarget, true)}</div></div>
+                      <div><div className="k">Tu toucheras (visé)</div><div className="v pos">{eur(nb.retourTarget)}</div></div>
                     </div>
                     {x.note && <p style={{ marginTop: 10, color: 'var(--ink-2)' }}>{x.note}</p>}
                     {x.status === 'pending' ? (
@@ -112,7 +111,7 @@ export default function Espace() {
         {pieces.length === 0 ? (
           <div className="empty">Aucune pièce pour le moment.<br />Tu seras informé dès la première sélection.</div>
         ) : (
-          <div className="grid">{pieces.map((p) => <PieceCard key={p.id} p={p} share={share} onClick={() => setOpen(p)} />)}</div>
+          <div className="grid">{pieces.map((p) => <PieceCard key={p.id} p={p} share={share} partnerOnly onClick={() => setOpen(p)} />)}</div>
         )}
 
         <div className="section">
@@ -139,7 +138,7 @@ export default function Espace() {
         <Footer />
       </main>
       {ask && <AskWithdrawal me={me} s={s} onClose={() => setAsk(false)} onSaved={async () => { setAsk(false); setWds(await api.withdrawals(me.id)); }} />}
-      {open && <PieceDetail p={open} share={share} onClose={() => setOpen(null)} />}
+      {open && <PieceDetail p={open} share={share} partnerOnly onClose={() => setOpen(null)} />}
       {pwd && <PasswordModal onClose={() => setPwd(false)} />}
     </>
   );

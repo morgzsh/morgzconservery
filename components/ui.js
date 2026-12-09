@@ -53,7 +53,7 @@ export function Badge({ status }) {
   return <span className={'badge ' + s.tone}>{s.label}</span>;
 }
 
-export function PieceCard({ p, share, onClick, owner, mine, nb: nbo }) {
+export function PieceCard({ p, share, onClick, owner, mine, nb: nbo, partnerOnly }) {
   const nb = nbo || pieceNumbers(p, share);
   const tm = timing(p);
   return (
@@ -65,6 +65,16 @@ export function PieceCard({ p, share, onClick, owner, mine, nb: nbo }) {
       <div className="bd">
         <div className="t">{p.brand ? p.brand + ' — ' : ''}{p.title}</div>
         <div className="m">{[p.size && 'Taille ' + p.size, p.condition, owner].filter(Boolean).join(' · ')}</div>
+        {partnerOnly ? (
+        <div className="row" style={{ marginTop: 12 }}>
+          <div><div className="m">Investi</div><div style={{ fontWeight: 700 }}>{eur(nb.mise)}</div></div>
+          <div><div className="m">{nb.sold ? 'Ta marge' : 'Marge visée'}</div><div style={{ fontWeight: 700 }} className={nb.investorPart >= 0 ? 'pos' : 'neg'}>{eur(nb.investorPart, true)}</div></div>
+          <div style={{ textAlign: 'right' }}>
+            <div className="m">{nb.sold ? 'Tu touches' : 'Tu toucheras'}</div>
+            <div className="big pos">{eur(nb.sold ? nb.retour : nb.retourTarget)}</div>
+          </div>
+        </div>
+        ) : (
         <div className="row" style={{ marginTop: 12 }}>
           <div>
             <div className="m">{nb.coFi && !mine ? (owner ? 'Mise part.' : 'Ta mise') : 'Achat'}</div>
@@ -79,6 +89,7 @@ export function PieceCard({ p, share, onClick, owner, mine, nb: nbo }) {
             <div className={'big ' + ((mine ? nb.morgzPart : nb.investorPart) >= 0 ? 'pos' : 'neg')}>{eur(mine ? nb.morgzPart : nb.investorPart, true)}</div>
           </div>
         </div>
+        )}
         {tm && (
           <>
             <div className={'bar' + (tm.late ? ' late' : '')}><i style={{ width: tm.pct + '%' }} /></div>
@@ -103,7 +114,7 @@ export function Modal({ onClose, children }) {
   );
 }
 
-export function PieceDetail({ p, share, onClose, actions, mine, owner, nb: nbo, partners }) {
+export function PieceDetail({ p, share, onClose, actions, mine, owner, nb: nbo, partners, partnerOnly }) {
   const nb = nbo || pieceNumbers(p, share);
   const tm = timing(p);
   const sh = Number(share) || 60;
@@ -113,6 +124,13 @@ export function PieceDetail({ p, share, onClose, actions, mine, owner, nb: nbo, 
       <h2 style={{ marginTop: 12 }}>{p.brand ? p.brand + ' — ' : ''}{p.title}</h2>
       <div className="m" style={{ color: 'var(--muted)', marginTop: -8 }}>{[p.size && 'Taille ' + p.size, p.condition].filter(Boolean).join(' · ')}</div>
       {p.photos?.length > 0 && <div className="gal" style={{ marginTop: 18 }}>{p.photos.map((u, i) => <a key={i} href={u} target="_blank" rel="noreferrer"><img src={u} alt="" /></a>)}</div>}
+      {partnerOnly ? (
+      <div className="kv">
+        <div><div className="k">Tu as investi</div><div className="v">{eur(nb.mise)}</div></div>
+        <div><div className="k">{nb.sold ? 'Ta marge' : 'Ta marge visée'}</div><div className={'v ' + (nb.investorPart >= 0 ? 'pos' : 'neg')}>{eur(nb.investorPart, true)}</div></div>
+        <div><div className="k">{nb.sold ? 'Tu touches' : 'Tu toucheras (visé)'}</div><div className="v pos">{eur(nb.sold ? nb.retour : nb.retourTarget)}</div></div>
+      </div>
+      ) : <>
       <div className="kv">
         <div><div className="k">Prix d'achat</div><div className="v">{eur(p.purchase_price)}</div></div>
         <div><div className="k">Frais</div><div className="v">{eur(Number(p.fees || 0) + Number(p.extra_fees || 0))}</div></div>
@@ -134,6 +152,7 @@ export function PieceDetail({ p, share, onClose, actions, mine, owner, nb: nbo, 
       {partners ? null : mine ? <div className="m" style={{ color: 'var(--muted)', fontSize: 12.5, marginTop: 10 }}>Pièce pour Morgz · 100 % de la marge pour toi</div> : <>
         <div className="split"><i style={{ width: sh + '%' }} /><u style={{ width: 100 - sh + '%' }} /></div>
         <div className="row m" style={{ color: 'var(--muted)', fontSize: 12.5 }}><span>{owner || 'Toi'} · {sh} %</span><span>Morgz · {100 - sh} %</span></div>
+      </>}
       </>}
       {tm && (
         <div style={{ marginTop: 18 }}>

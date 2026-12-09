@@ -319,6 +319,7 @@ function PieceForm({ initial, investors, onClose, onSaved }) {
           </Field>
           <Field label="Prix d'achat (€)"><input className="in-f" type="number" step="0.01" min="0" value={p.purchase_price} onChange={num('purchase_price')} /></Field>
           <Field label="Prix de revente visé (€)"><input className="in-f" type="number" step="0.01" min="0" value={p.target_price} onChange={num('target_price')} /></Field>
+          {p.investor_id ? <div style={{ gridColumn: '1 / -1' }}><label className="tog" style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}><input type="checkbox" checked={!p.hide_morgz} onChange={(e) => setP({ ...p, hide_morgz: !e.target.checked })} /> Compter ma part ({100 - (Number(investors.find((i) => i.id === p.investor_id)?.share_pct) || 60)} %) dans Mes comptes</label><div className="m" style={{ color: 'var(--muted)', fontSize: 12, marginTop: 4 }}>{p.hide_morgz ? 'Décoché : le partenaire voit toujours sa part en %, mais ta part n\'entre pas dans Mes comptes.' : 'Coché : ta part est comptée dans Mes comptes à la vente.'}</div></div> : null}
           <Field label="Frais (port, plateforme, authentif.)"><input className="in-f" type="number" step="0.01" min="0" value={p.fees} onChange={num('fees')} /></Field>
           <Field label="Délai visé (jours)"><input className="in-f" type="number" min="1" value={p.target_days} onChange={num('target_days')} /></Field>
           <Field label="Date d'achat"><input className="in-f" type="date" value={p.purchased_at || ''} onChange={set('purchased_at')} /></Field>

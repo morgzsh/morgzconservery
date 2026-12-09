@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { api, DEMO } from '@/lib/data';
 import { STATUS, EXPENSE_TYPES, EXPENSE_STATUS, eur, investorSummary, pieceNumbers, withExpenses, morgzSummary, partnerPortion, hasTwo, isPartnerOf, pieceFor, morgzNumbers, ORDER_STATUS, ORDER_STEPS, ORDER_OPEN, orderNumbers, payout, splitPayout } from '@/lib/calc';
 import AccountChart from '@/components/AccountChart';
-import { TopBar, Stat, PieceCard, PieceDetail, Modal, Footer, Badge, ExpenseList, ExpenseRule, useBusy } from '@/components/ui';
+import { TopBar, Stat, PieceCard, PieceDetail, Modal, Footer, Badge, ExpenseList, ExpenseRule, useBusy, WalletCard } from '@/components/ui';
 
 const MV = { apport: 'Apport', retrait: 'Retrait de capital', versement_gains: 'Gains versés', gain_plus: 'Gains ajoutés', gain_moins: 'Gains corrigés (−)' };
 const PLUS = (t) => t === 'apport' || t === 'gain_plus';
@@ -110,7 +110,7 @@ export default function Admin() {
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
           <div className="tabs">
-            {[['pieces', 'Pièces'], ['props', 'Propositions' + (props.filter((x) => x.status === 'accepted').length ? ' · ' + props.filter((x) => x.status === 'accepted').length : '')], ['clients', 'Clients' + (orders.filter(ORDER_OPEN).length ? ' · ' + orders.filter(ORDER_OPEN).length : '')], ['investors', 'Partenaires'], ['soldes', 'Soldes & retraits' + (wds.filter((w) => w.status === 'pending').length ? ' · ' + wds.filter((w) => w.status === 'pending').length : '')], ['mvts', 'Mouvements'], ['frais', 'Frais'], ['compte', 'Mes comptes']].map(([k, l]) => (
+            {[['pieces', 'Pièces'], ['props', 'Propositions' + (props.filter((x) => x.status === 'accepted').length ? ' · ' + props.filter((x) => x.status === 'accepted').length : '')], ['clients', 'Clients' + (orders.filter(ORDER_OPEN).length ? ' · ' + orders.filter(ORDER_OPEN).length : '')], ['wallets', 'Wallets'], ['investors', 'Partenaires'], ['soldes', 'Soldes & retraits' + (wds.filter((w) => w.status === 'pending').length ? ' · ' + wds.filter((w) => w.status === 'pending').length : '')], ['mvts', 'Mouvements'], ['frais', 'Frais'], ['compte', 'Mes comptes']].map(([k, l]) => (
               <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>
             ))}
           </div>
@@ -165,6 +165,12 @@ export default function Admin() {
           paid={mvts.filter((m) => m.investor_id && (m.type === 'retrait' || m.type === 'versement_gains'))}
           onPay={(x) => setPay(x)}
           onRefuse={async (w) => { if (confirm('Refuser cette demande de retrait ?')) { await api.updateWithdrawal(w.id, { status: 'refused' }); load(); } }} />}
+
+        {tab === 'wallets' && (investors.length === 0 ? <div className="empty">Aucun partenaire.</div> : (
+          <div className="wallets">{investors.map((i) => (
+            <WalletCard key={i.id} name={i.full_name || i.email} s={investorSummary(piecesOf(i.id), mvts.filter((m) => m.investor_id === i.id), i.share_pct, exOf(i.id))} onClick={() => setEditInv(i)} />
+          ))}</div>
+        ))}
 
         {tab === 'investors' && (investors.length === 0 ? <div className="empty">Aucun partenaire.</div> : (
           <div className="scroll"><table className="tbl">

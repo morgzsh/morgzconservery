@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api, DEMO } from '@/lib/data';
 import { eur, investorSummary, withExpenses, pieceFor, pieceNumbers, ORDER_STATUS, ORDER_STEPS, orderNumbers, payout } from '@/lib/calc';
-import { TopBar, Stat, PieceCard, PieceDetail, Modal, Footer, ExpenseList, ExpenseRule, useBusy } from '@/components/ui';
+import { TopBar, Stat, PieceCard, PieceDetail, Modal, Footer, ExpenseList, ExpenseRule, useBusy, WalletCard } from '@/components/ui';
 
 const MV = { apport: 'Apport', retrait: 'Retrait de capital', versement_gains: 'Gains versés', gain_plus: 'Gains ajoutés', gain_moins: 'Gains corrigés (−)' };
 const PLUS = (t) => t === 'apport' || t === 'gain_plus';
@@ -62,6 +62,8 @@ export default function Espace() {
             <p>{me.partner_message}</p>
           </div>
         )}
+
+        <div style={{ maxWidth: 420, marginBottom: 22 }}><WalletCard name={me.full_name || 'Ton wallet'} s={s} /></div>
 
         <div className="stats">
           <Stat dark k="Valeur actuelle" v={eur(s.valeur)} h="Capital + gains réalisés non versés" />

@@ -229,3 +229,24 @@ export function ExpenseRule({ share }) {
     </p>
   );
 }
+
+/** Carte « wallet » d'un partenaire : ce qu'il a déposé, ce qui est utilisé, ce qu'il reste. */
+export function WalletCard({ name, s, onClick }) {
+  const dep = s.capital;
+  const used = Math.max(0, dep - s.disponible);
+  const pct = dep > 0 ? Math.min(100, (used / dep) * 100) : 0;
+  return (
+    <div className="wallet" onClick={onClick} style={onClick ? { cursor: 'pointer' } : null}>
+      <div className="w-top"><span className="w-brand">morgzconservery.</span><span className="w-tag">WALLET</span></div>
+      <div className="w-name">{name}</div>
+      <div className="w-k">Disponible</div>
+      <div className="w-big">{eur(s.disponible)}</div>
+      <div className="w-bar"><i style={{ width: pct + '%' }} /></div>
+      <div className="w-row">
+        <div><div className="w-k">Déposé</div><div className="w-v">{eur(dep)}</div></div>
+        <div><div className="w-k">Utilisé</div><div className="w-v">{eur(used)}</div></div>
+        <div><div className="w-k">Gains à verser</div><div className="w-v">{eur(s.gainsADispo, true)}</div></div>
+      </div>
+    </div>
+  );
+}

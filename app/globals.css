@@ -196,3 +196,18 @@ form.msgcard .btn:not(.ghost) { background: #fff; color: #1d1d1f; border-color: 
 form.msgcard .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
 form.msgcard .m, form.msgcard b { color: inherit; }
 form.msgcard .err { margin-top: 10px; background: #fdeeee; color: #b8382f; border-radius: 12px; padding: 10px 12px; }
+
+/* Wallets */
+.wallets { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.wallet { background: linear-gradient(145deg, #2a2a2e, #0b0b0c 60%); color: #fff; border-radius: 22px; padding: 22px 24px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.wallet .w-top { display: flex; justify-content: space-between; align-items: center; }
+.wallet .w-brand { font-weight: 700; letter-spacing: -.05em; font-size: 16px; }
+.wallet .w-tag { font-size: 10px; font-weight: 700; letter-spacing: .3em; opacity: .6; }
+.wallet .w-name { margin-top: 18px; font-size: 15px; font-weight: 600; opacity: .9; }
+.wallet .w-k { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; opacity: .55; margin-top: 14px; }
+.wallet .w-big { font-size: 34px; font-weight: 800; letter-spacing: -.03em; margin-top: 2px; }
+.wallet .w-bar { height: 5px; background: rgba(255,255,255,.15); border-radius: 3px; margin-top: 14px; overflow: hidden; }
+.wallet .w-bar i { display: block; height: 100%; background: #fff; border-radius: 3px; }
+.wallet .w-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wallet .w-row .w-k { margin-top: 12px; }
+.wallet .w-v { font-size: 15px; font-weight: 700; margin-top: 2px; }

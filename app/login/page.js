@@ -23,7 +23,7 @@ export default function Login() {
       <DemoBanner />
       <main style={{ minHeight: '92vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
         <div style={{ width: '100%', maxWidth: 400, textAlign: 'center' }}>
-          <img src="/logo-partner.png" alt="morgzconservery. partner" style={{ width: 260, maxWidth: '80%', mixBlendMode: 'multiply' }} />
+          <img src="/logo-partner.png" alt="MORGZ DEPT. Partner" style={{ width: 260, maxWidth: '80%', mixBlendMode: 'multiply' }} />
           <h1 style={{ fontSize: 34, marginTop: 28 }}>Espace partenaire.</h1>
           <p className="sub" style={{ marginBottom: 28 }}>Suis tes pièces, tes ventes et ta part en temps réel.</p>
           <form onSubmit={(e) => { e.preventDefault(); go(email, password); }} style={{ textAlign: 'left', display: 'grid', gap: 14 }}>
@@ -41,7 +41,7 @@ export default function Login() {
               </div>
             </div>
           )}
-          <p className="m" style={{ color: 'var(--muted)', fontSize: 12.5, marginTop: 34 }}>Accès réservé aux partenaires. Identifiants fournis par morgzconservery.</p>
+          <p className="m" style={{ color: 'var(--muted)', fontSize: 12.5, marginTop: 34 }}>Accès réservé aux partenaires. Identifiants fournis par MORGZ DEPT.</p>
         </div>
       </main>
     </>

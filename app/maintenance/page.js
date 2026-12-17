@@ -1,9 +1,9 @@
-export const metadata = { title: 'Maintenance — morgzconservery. partner' };
+export const metadata = { title: 'Maintenance — MORGZ DEPT. Partner' };
 
 export default function Maintenance() {
   return (
     <main style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px 24px', textAlign: 'center', background: '#fff', color: '#111' }}>
-      <div style={{ fontWeight: 700, fontSize: 28, letterSpacing: '-.055em' }}>morgzconservery.</div>
+      <div style={{ fontWeight: 500, fontSize: 18, letterSpacing: '.42em' }}>MORGZ DEPT.</div>
       <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.4em', color: '#8a8a8f', marginTop: 6 }}>PARTNER</div>
       <div style={{ marginTop: 56, background: '#111', color: '#fff', fontSize: 12, fontWeight: 800, letterSpacing: '.2em', padding: '10px 20px', borderRadius: 999 }}>MAINTENANCE EN COURS</div>
       <h1 style={{ fontSize: 44, fontWeight: 800, letterSpacing: '-.05em', lineHeight: 1, margin: '24px 0 0' }}>La plateforme partner évolue.</h1>

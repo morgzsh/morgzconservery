@@ -400,7 +400,7 @@ function InvestorForm({ initial, onClose, onSaved, client: isClient }) {
         <div><div className="k">Email</div><div className="v" style={{ fontSize: 15 }}>{done.email}</div></div>
         {!DEMO && <div><div className="k">Mot de passe</div><div className="v" style={{ fontSize: 15 }}>{done.password}</div></div>}
       </div>
-      <button className="btn" onClick={() => navigator.clipboard?.writeText(`${isClient ? 'Suis ta commande morgzconservery.' : 'Ton espace morgzconservery. partner'} : ${location.origin}/login\nEmail : ${done.email}${DEMO ? '' : `\nMot de passe : ${done.password}`}`)}>Copier le message</button>
+      <button className="btn" onClick={() => navigator.clipboard?.writeText(`${isClient ? 'Suis ta commande MORGZ DEPT.' : 'Ton espace MORGZ DEPT. Partner'} : ${location.origin}/login\nEmail : ${done.email}${DEMO ? '' : `\nMot de passe : ${done.password}`}`)}>Copier le message</button>
     </Modal>
   );
 

@@ -26,7 +26,7 @@ export function TopBar({ me, admin }) {
       <DemoBanner />
       <div className="top">
         <div className="in">
-          <img src="/logo.png" alt="morgzconservery." />
+          <img src="/logo.png" alt="MORGZ DEPT." />
           <span className="pill">{me?.role === 'client' ? 'CLIENT' : 'PARTNER'}</span>
           <span className="sp" />
           {admin && <span className="badge dark">Admin</span>}
@@ -194,8 +194,8 @@ export function useBusy() {
 }
 
 export function Footer({ client }) {
-  if (client) return <div className="foot">morgzconservery. · Paris — Worldwide · Dates et avancement indicatifs.</div>;
-  return <div className="foot">morgzconservery. partner · Paris — Worldwide · Montants visés indicatifs, capital et gains non garantis.</div>;
+  if (client) return <div className="foot">MORGZ DEPT. · Paris — Worldwide · Dates et avancement indicatifs.</div>;
+  return <div className="foot">MORGZ DEPT. Partner · Paris — Worldwide · Montants visés indicatifs, capital et gains non garantis.</div>;
 }
 
 /** Liste des frais, côté partenaire comme côté admin. */
@@ -237,7 +237,7 @@ export function WalletCard({ name, s, onClick }) {
   const pct = dep > 0 ? Math.min(100, (used / dep) * 100) : 0;
   return (
     <div className="wallet" onClick={onClick} style={onClick ? { cursor: 'pointer' } : null}>
-      <div className="w-top"><span className="w-brand">morgzconservery.</span><span className="w-tag">WALLET</span></div>
+      <div className="w-top"><span className="w-brand">MORGZ DEPT.</span><span className="w-tag">WALLET</span></div>
       <div className="w-name">{name}</div>
       <div className="w-k">Disponible</div>
       <div className="w-big">{eur(s.disponible)}</div>

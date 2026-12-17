@@ -1,8 +1,8 @@
 export default function manifest() {
   return {
-    name: 'morgzconservery.',
-    short_name: 'morgz',
-    description: 'Espace morgzconservery : pièces, partenaires et clients.',
+    name: 'MORGZ DEPT.',
+    short_name: 'Morgz Dept.',
+    description: 'Espace MORGZ DEPT. : pièces, partenaires et clients.',
     start_url: '/login',
     display: 'standalone',
     background_color: '#ffffff',
